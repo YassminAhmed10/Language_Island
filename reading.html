@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reading — Language Island</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+  .page-main {
+    position: relative;
+    z-index: 2;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 10px clamp(20px, 5vw, 50px) 70px;
+  }
+
+  .page-hero {
+    text-align: center;
+    padding: 30px 0 10px;
+  }
+  
+  .page-hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(28px, 4vw, 42px);
+    color: var(--plum);
+    margin: 0 0 10px;
+  }
+  
+  .page-hero p {
+    font-size: clamp(15px, 1.6vw, 18px);
+    color: var(--plum-soft);
+    font-weight: 700;
+    margin: 0;
+  }
+
+  .cta-btn.small {
+    font-size: 14px;
+    padding: 10px 18px;
+    box-shadow: 0 5px 0 var(--coral-dark);
+  }
+
+  .reading-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin: 26px 0 50px;
+  }
+
+  .reading-card {
+    background: var(--white);
+    border-radius: 22px;
+    padding: 22px 24px;
+    box-shadow: var(--card-shadow);
+    transition: all 0.3s ease;
+  }
+  
+  .reading-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 18px 0 rgba(46,38,87,0.12), 0 0 30px rgba(255,210,63,0.15);
+  }
+
+  .reading-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+
+  .reading-card-head h3 {
+    font-family: var(--font-display);
+    margin: 0;
+    color: var(--plum);
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .content-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--white);
+    background: var(--grass);
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+
+  .reading-text {
+    color: var(--plum-soft);
+    font-weight: 700;
+    line-height: 1.7;
+    font-size: 16px;
+    margin: 0;
+    padding: 10px;
+    background: #F8F6FF;
+    border-radius: 12px;
+  }
+
+  .reading-word {
+    transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    border-radius: 4px;
+    padding: 2px 4px;
+    cursor: default;
+    display: inline-block;
+  }
+
+  .reading-word.speaking {
+    background: var(--star);
+    color: var(--plum);
+    transform: scale(1.05);
+    box-shadow: 0 2px 8px rgba(255, 210, 63, 0.3);
+  }
+
+  .reading-word:hover {
+    background: #E3DFF5;
+    transform: scale(1.02);
+  }
+
+  /* Reading button states */
+  .read-aloud-btn {
+    min-width: 130px;
+    justify-content: center;
+  }
+  
+  .read-aloud-btn.playing {
+    background: #FF6B6B;
+    box-shadow: 0 5px 0 #CC5555;
+  }
+  
+  .read-aloud-btn.playing:hover {
+    background: #FF5555;
+  }
+
+  /* Progress bar for reading */
+  .reading-progress {
+    width: 100%;
+    height: 4px;
+    background: #E3DFF5;
+    border-radius: 2px;
+    margin-top: 12px;
+    overflow: hidden;
+  }
+  
+  .reading-progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--star), var(--coral));
+    width: 0%;
+    transition: width 0.3s ease;
+    border-radius: 2px;
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .reading-card-head {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    
+    .read-aloud-btn {
+      width: 100%;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="sky">
+  <div class="sun"><div class="sun-face"><div class="sun-eye left"></div><div class="sun-eye right"></div><div class="sun-smile"></div></div></div>
+  <div class="cloud cloud-1"></div>
+  <div class="cloud cloud-2"></div>
+  <div class="cloud cloud-3"></div>
+</div>
+
+<header class="topbar">
+  <div class="topbar-top">
+    <div class="brand interactive" id="brandLogo">
+      <span class="brand-flag">🏝️</span>
+      <span class="brand-name">Language<span class="brand-accent">Island</span></span>
+    </div>
+    <div class="topbar-right">
+      <div class="progress-pill"><span class="progress-icon">⭐</span><span>1 of 6 worlds unlocked</span></div>
+      <button class="sound-toggle" id="muteToggle" aria-label="Mute sounds">🔊</button>
+    </div>
+  </div>
+  <nav class="navbar" aria-label="Main">
+    <a class="nav-btn" href="index.html"><span class="nav-emoji">🏝️</span>Home</a>
+    <a class="nav-btn" href="games.html"><span class="nav-emoji">🎮</span>Games</a>
+    <a class="nav-btn" href="books.html"><span class="nav-emoji">📚</span>Books</a>
+    <a class="nav-btn active" href="reading.html"><span class="nav-emoji">📖</span>Reading</a>
+    <a class="nav-btn" href="videos.html"><span class="nav-emoji">🎬</span>Videos</a>
+    <a class="nav-btn" href="art.html"><span class="nav-emoji">🎨</span>Art</a>
+    <a class="nav-btn" href="topics.html"><span class="nav-emoji">🗂️</span>Topics</a>
+  </nav>
+</header>
+
+<main class="page-main">
+  <section class="page-hero">
+    <h1 class="bounce-in">Reading Corner 📖</h1>
+    <p>Read along, then tap "Read to me" to hear it out loud!</p>
+  </section>
+
+  <div class="reading-list" id="readingList"></div>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<!-- Navigation hint -->
+<div class="nav-hint" id="navHint">✨ Navigate with arrow keys ← →</div>
+
+<script src="assets/js/sounds.js"></script>
+<script src="assets/js/navsound.js"></script>
+<script src="assets/js/reading.js"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // Show navigation hint
+  setTimeout(() => {
+    const hint = document.getElementById('navHint');
+    if (hint) {
+      hint.classList.add('show');
+      setTimeout(() => {
+        hint.classList.remove('show');
+      }, 5000);
+    }
+  }, 3000);
+});
+</script>
+</body>
+</html>

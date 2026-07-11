@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Games — Language Island</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body>
+
+<div class="sky">
+  <div class="sun"><div class="sun-face"><div class="sun-eye left"></div><div class="sun-eye right"></div><div class="sun-smile"></div></div></div>
+  <div class="cloud cloud-1"></div>
+  <div class="cloud cloud-2"></div>
+  <div class="cloud cloud-3"></div>
+</div>
+
+<header class="topbar">
+  <div class="topbar-top">
+    <div class="brand"><span class="brand-flag">🏝️</span><span class="brand-name">Language<span class="brand-accent">Island</span></span></div>
+    <div class="topbar-right">
+      <div class="progress-pill"><span class="progress-icon">⭐</span><span>1 of 6 worlds unlocked</span></div>
+      <button class="sound-toggle" id="muteToggle" aria-label="Mute sounds">🔊</button>
+    </div>
+  </div>
+  <nav class="navbar" aria-label="Main">
+    <a class="nav-btn" href="index.html"><span class="nav-emoji">🏝️</span>Home</a>
+    <a class="nav-btn active" href="games.html"><span class="nav-emoji">🎮</span>Games</a>
+    <a class="nav-btn" href="books.html"><span class="nav-emoji">📚</span>Books</a>
+    <a class="nav-btn" href="reading.html"><span class="nav-emoji">📖</span>Reading</a>
+    <a class="nav-btn" href="videos.html"><span class="nav-emoji">🎬</span>Videos</a>
+    <a class="nav-btn" href="art.html"><span class="nav-emoji">🎨</span>Art</a>
+    <a class="nav-btn" href="topics.html"><span class="nav-emoji">🗂️</span>Topics</a>
+  </nav>
+</header>
+
+<main class="page-main">
+  <section class="page-hero">
+    <h1>Game Arcade 🎮</h1>
+    <p>Flip, match, and win stars! Pick a game below to start playing.</p>
+  </section>
+
+  <section class="game-panel">
+    <div class="game-panel-head">
+      <h2>Memory Match: Spanish Words</h2>
+      <div class="game-stats">
+        <span id="moveCount">Moves: 0</span>
+        <span id="matchCount">Matches: 0 / 8</span>
+      </div>
+      <button class="cta-btn small" id="resetGame">Restart 🔄</button>
+    </div>
+    <div class="memory-grid" id="memoryGrid"></div>
+  </section>
+
+  <section class="more-games">
+    <h2 class="map-title">More games coming soon</h2>
+    <div class="how-cards">
+      <div class="how-card locked-card">
+        <div class="how-icon">🫧</div>
+        <h3>Word Bubble Pop</h3>
+        <p>Pop the bubble with the right word before it floats away.</p>
+      </div>
+      <div class="how-card locked-card">
+        <div class="how-icon">🧩</div>
+        <h3>Picture Puzzle</h3>
+        <p>Match pictures to words and rebuild the puzzle.</p>
+      </div>
+      <div class="how-card locked-card">
+        <div class="how-icon">🏁</div>
+        <h3>Word Race</h3>
+        <p>Race Zaza the fox by answering quickly and correctly!</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script src="assets/js/sounds.js"></script>
+<script src="assets/js/navsound.js"></script>
+<script src="assets/js/games.js"></script>
+</body>
+</html>

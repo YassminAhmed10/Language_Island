@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Topics — Language Island</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body>
+
+<div class="sky">
+  <div class="sun"><div class="sun-face"><div class="sun-eye left"></div><div class="sun-eye right"></div><div class="sun-smile"></div></div></div>
+  <div class="cloud cloud-1"></div>
+  <div class="cloud cloud-2"></div>
+  <div class="cloud cloud-3"></div>
+</div>
+
+<header class="topbar">
+  <div class="topbar-top">
+    <div class="brand"><span class="brand-flag">🏝️</span><span class="brand-name">Language<span class="brand-accent">Island</span></span></div>
+    <div class="topbar-right">
+      <div class="progress-pill"><span class="progress-icon">⭐</span><span>1 of 6 worlds unlocked</span></div>
+      <button class="sound-toggle" id="muteToggle" aria-label="Mute sounds">🔊</button>
+    </div>
+  </div>
+  <nav class="navbar" aria-label="Main">
+    <a class="nav-btn" href="index.html"><span class="nav-emoji">🏝️</span>Home</a>
+    <a class="nav-btn" href="games.html"><span class="nav-emoji">🎮</span>Games</a>
+    <a class="nav-btn" href="books.html"><span class="nav-emoji">📚</span>Books</a>
+    <a class="nav-btn" href="reading.html"><span class="nav-emoji">📖</span>Reading</a>
+    <a class="nav-btn" href="videos.html"><span class="nav-emoji">🎬</span>Videos</a>
+    <a class="nav-btn" href="art.html"><span class="nav-emoji">🎨</span>Art</a>
+    <a class="nav-btn active" href="topics.html"><span class="nav-emoji">🗂️</span>Topics</a>
+  </nav>
+</header>
+
+<main class="page-main">
+  <section class="page-hero">
+    <h1>Topic Treasure Chests 🗂️</h1>
+    <p>Open a chest to learn a set of new words about that topic!</p>
+  </section>
+
+  <div class="content-grid" id="topicGrid"></div>
+</main>
+
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal-card" id="modalCard">
+    <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+    <div class="modal-flag" id="topicIcon">🐾</div>
+    <h3 id="topicTitle">Animals</h3>
+    <div id="topicWords" class="topic-words"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="assets/js/sounds.js"></script>
+<script src="assets/js/navsound.js"></script>
+<script src="assets/js/topics.js"></script>
+</body>
+</html>
