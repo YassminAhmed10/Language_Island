@@ -1,16 +1,23 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Art — Language Island</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css">
-<link rel="stylesheet" href="assets/css/pages.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Language Island — Art Studio</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flag-icons@6.6.0/css/flag-icons.min.css">
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/header.css">
+  <link rel="stylesheet" href="assets/css/art.css">
 </head>
 <body>
 
+<!-- SKY -->
 <div class="sky">
   <div class="sun"><div class="sun-face"><div class="sun-eye left"></div><div class="sun-eye right"></div><div class="sun-smile"></div></div></div>
   <div class="cloud cloud-1"></div>
@@ -18,53 +25,135 @@
   <div class="cloud cloud-3"></div>
 </div>
 
+<!-- =========================================================
+   HEADER - Common for all pages (UNIFIED)
+   ========================================================= -->
 <header class="topbar">
   <div class="topbar-top">
-    <div class="brand"><span class="brand-flag">🏝️</span><span class="brand-name">Language<span class="brand-accent">Island</span></span></div>
+    <div class="brand">
+      <span class="brand-logo"><img src="imgs/Cattoimages/cattologo.png" alt="Language Island" onerror="this.parentElement.style.display='none'"></span>
+    </div>
     <div class="topbar-right">
-      <div class="progress-pill"><span class="progress-icon">⭐</span><span>1 of 6 worlds unlocked</span></div>
-      <button class="sound-toggle" id="muteToggle" aria-label="Mute sounds">🔊</button>
+      <!-- Coins Display -->
+      <div class="progress-pill coins-display" style="display:none;">
+        <span class="progress-icon">🪙</span>
+        <span id="headerCoins">0</span>
+      </div>
+      <!-- Stars Display -->
+      <div class="progress-pill stars-display" style="display:none;">
+        <span class="progress-icon">⭐</span>
+        <span id="headerStars">0</span>
+      </div>
+      <!-- Auth Buttons -->
+      <div class="auth-buttons" id="authButtons">
+        <a href="signin.html" class="auth-btn login interactive">Sign In</a>
+        <a href="signup.html" class="auth-btn signup interactive">Sign Up</a>
+      </div>
+      <!-- User Menu -->
+      <div class="user-menu-wrapper" id="userMenuWrapper" style="display:none;">
+        <button class="menu-toggle interactive" id="menuToggle" aria-label="Open account menu">
+          <div class="user-avatar-icon" id="userAvatarIcon">
+            <i class="fas fa-user"></i>
+          </div>
+        </button>
+      </div>
     </div>
   </div>
+  <!-- Navbar -->
   <nav class="navbar" aria-label="Main">
-    <a class="nav-btn" href="index.html"><span class="nav-emoji">🏝️</span>Home</a>
-    <a class="nav-btn" href="games.html"><span class="nav-emoji">🎮</span>Games</a>
-    <a class="nav-btn" href="books.html"><span class="nav-emoji">📚</span>Books</a>
-    <a class="nav-btn" href="reading.html"><span class="nav-emoji">📖</span>Reading</a>
-    <a class="nav-btn" href="videos.html"><span class="nav-emoji">🎬</span>Videos</a>
-    <a class="nav-btn active" href="art.html"><span class="nav-emoji">🎨</span>Art</a>
-    <a class="nav-btn" href="topics.html"><span class="nav-emoji">🗂️</span>Topics</a>
+    <a class="nav-btn" href="index.html"><span class="nav-icon"><i class="fas fa-home"></i></span>Home</a>
+    <a class="nav-btn" href="games.html"><span class="nav-icon"><i class="fas fa-gamepad"></i></span>Games</a>
+    <a class="nav-btn" href="books.html"><span class="nav-icon"><i class="fas fa-book"></i></span>Books</a>
+    <a class="nav-btn" href="listening.html"><span class="nav-icon"><i class="fas fa-headphones"></i></span>Listening</a>
+    <a class="nav-btn" href="videos.html"><span class="nav-icon"><i class="fas fa-video"></i></span>Videos</a>
+    <a class="nav-btn active" href="art.html"><span class="nav-icon"><i class="fas fa-palette"></i></span>Art</a>
+    <a class="nav-btn" href="shop.html"><span class="nav-icon"><i class="fas fa-store"></i></span>Shop</a>
   </nav>
 </header>
 
-<main class="page-main">
-  <section class="page-hero">
-    <h1>Art Studio 🎨</h1>
-    <p>Draw "manzana" (apple), "sol" (sun), or anything you like — then save it!</p>
-  </section>
-
-  <section class="art-panel">
-    <div class="art-toolbar">
-      <div class="color-swatches" id="colorSwatches"></div>
-      <label>Brush size
-        <input type="range" id="brushSize" min="2" max="30" value="8">
-      </label>
-      <label>
-        <input type="checkbox" id="eraserToggle"> Eraser 🧽
-      </label>
+<!-- =========================================================
+   SIDEBAR - Common for all pages (UNIFIED)
+   ========================================================= -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<div class="sidebar" id="sidebar">
+  <button class="sidebar-close" id="sidebarClose" aria-label="Close sidebar">
+    <i class="fas fa-times"></i>
+  </button>
+  
+  <!-- Profile Section -->
+  <div class="sidebar-profile">
+    <div class="sidebar-avatar-wrapper">
+      <div class="sidebar-avatar-bg">
+        <i class="fas fa-user"></i>
+      </div>
     </div>
-    <canvas id="artCanvas" width="720" height="420"></canvas>
-    <div class="art-actions">
-      <button class="cta-btn small" id="clearCanvas">Clear 🗑️</button>
-      <button class="cta-btn small" id="saveCanvas">Save my art 💾</button>
+    <div class="sidebar-username" id="sidebarUsername">Explorer</div>
+    <div class="sidebar-user-email" id="sidebarEmail">explorer@languageisland.com</div>
+  </div>
+  
+  <!-- Menu Items -->
+  <ul class="sidebar-menu">
+    <li><a href="dashboard.html" id="menuDashboard"><i class="fas fa-chart-simple"></i> Dashboard</a></li>
+    <li><a href="shop.html" id="menuShop"><i class="fas fa-store"></i> Shop</a></li>
+    <li><a href="achievements.html" id="menuAchievements"><i class="fas fa-trophy"></i> Achievements</a></li>
+    <li><a href="profile.html" id="menuProfile"><i class="fas fa-user"></i> My Profile</a></li>
+    <li><a href="settings.html" id="menuSettings"><i class="fas fa-cog"></i> Settings</a></li>
+    <li><a href="#" class="logout" id="menuLogout"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+  </ul>
+</div>
+
+<!-- =========================================================
+   MAIN CONTENT
+   ========================================================= -->
+<main id="app"></main>
+
+<!-- =========================================================
+   LOGIN REQUIRED MODAL - FIXED
+   ========================================================= -->
+<div class="modal-backdrop" id="loginRequiredModal">
+  <div class="modal-card login-required-modal">
+    <button class="modal-close interactive" id="loginModalClose" aria-label="Close">
+      <i class="fas fa-times"></i>
+    </button>
+    <div class="modal-catto-image">
+      <img src="imgs/Cattoimages/Catto_Login.png" alt="Catto" onerror="this.style.display='none'">
     </div>
-  </section>
-</main>
+    <h2 class="modal-title">Sign In Required</h2>
+    <p class="modal-subtitle">Please sign in or create an account to create art!</p>
+    <div class="modal-actions">
+      <a href="signin.html" class="cta-btn interactive" id="loginModalSignin">
+        Sign In <i class="fas fa-arrow-right"></i>
+      </a>
+      <a href="signup.html" class="cta-btn secondary interactive" id="loginModalSignup">
+        Create Account <i class="fas fa-user-plus"></i>
+      </a>
+    </div>
+  </div>
+</div>
 
-<div class="toast" id="toast"></div>
+<!-- =========================================================
+   CATTO COMPANION
+   ========================================================= -->
+<div class="catto-companion">
+  <div class="catto-bubble" id="cattoBubble">Hi! Pick a language, then let's color and write!</div>
+  <div class="catto-img-wrap" id="cattoImgWrap">
+    <img id="cattoImg" src="imgs/Cattoimages/LearnWithCatto/Catto.png" alt="Catto" onerror="this.style.display='none'; this.parentElement.style.background='var(--coral)';">
+  </div>
+</div>
 
+<!-- =========================================================
+   TOAST
+   ========================================================= -->
+<div class="toast" id="toast">
+  <span class="toast-icon"><i class="fas fa-check-circle"></i></span>
+  <span id="toastMessage">Welcome!</span>
+</div>
+
+<!-- =========================================================
+   SCRIPTS
+   ========================================================= -->
 <script src="assets/js/sounds.js"></script>
-<script src="assets/js/navsound.js"></script>
+<script src="assets/js/header.js"></script>
 <script src="assets/js/art.js"></script>
 </body>
 </html>

@@ -833,11 +833,55 @@ class LanguageSelect {
       });
     }
 
+    // Roadmap modal language buttons (.language-btn)
     document.querySelectorAll('.language-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const code = btn.dataset.lang;
         Sound.pop();
         this.setLanguage(code);
+      });
+    });
+
+    // Header language flags (.lang-nav-btn) -> swap Catto video + play language audio
+    const catVideo = document.getElementById('catVideo');
+    const speechBubble = document.getElementById('speechText');
+    const videoByLang = {
+      en: 'imgs/Catto_Videos/Catto_English.webm',
+      fr: 'imgs/Catto_Videos/Catto_French.webm',
+      de: 'imgs/Catto_Videos/Catto_German.webm',
+      es: 'imgs/Catto_Videos/Catto_Spain.webm',
+      it: 'imgs/Catto_Videos/Catto_Italy.webm',
+      ar: 'imgs/Catto_Videos/Catto_Egypt.webm',
+    };
+
+    document.querySelectorAll('.lang-nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const code = btn.dataset.lang;
+        Sound.pop();
+        if (catVideo && videoByLang[code]) {
+          catVideo.muted = false;
+          const src = videoByLang[code];
+          if (catVideo.querySelector('source')) {
+            catVideo.querySelector('source').src = src;
+          } else {
+            catVideo.innerHTML = `<source src="${src}" type="video/webm">`;
+          }
+          catVideo.load();
+          catVideo.play().catch(() => {});
+        }
+
+        if (speechBubble && this.languageConfig[code]) {
+          speechBubble.textContent = this.languageConfig[code].greeting;
+        }
+
+        this.setLanguage(code);
+
+        // Play language audio for the selected language
+        if (Sound._enabled) {
+          try {
+            this.playAudio(code);
+          } catch (e) {}
+        }
       });
     });
 
